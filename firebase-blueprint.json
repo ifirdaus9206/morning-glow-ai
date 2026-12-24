@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Ruang kerja pagi peribadi pengguna MorningGlow termasuk jadual, rutin, pelan langganan, dan tetapan model AI.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik dokumen (Firebase Auth UID).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userName": {
+          "type": "string",
+          "description": "Nama paparan pengguna dalam papan pemuka.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "planTier": {
+          "type": "string",
+          "description": "Pelan langganan Malaysia yang dipilih.",
+          "enum": ["percuma", "peribadi", "keluarga"]
+        },
+        "preferredModel": {
+          "type": "string",
+          "description": "Model AI Gemini pilihan pengguna.",
+          "enum": ["gemini-3.5-flash-lite", "gemini-4-hydrogen"]
+        },
+        "aiUsageDate": {
+          "type": "string",
+          "description": "Tarikh kiraan penggunaan AI (YYYY-MM-DD).",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "aiUsageCount": {
+          "type": "number",
+          "description": "Bilangan panggilan AI yang digunakan pada tarikh semasa."
+        },
+        "familyRoomId": {
+          "type": "string",
+          "description": "ID bilik keluarga yang disertai (pilihan).",
+          "maxLength": 64
+        },
+        "statePayload": {
+          "type": "object",
+          "description": "Objek natif Firestore bagi jadual, barang dibawa, rutin kebersihan, profil tenaga, bertolak, dan motivasi."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Cap masa pelayan semasa dokumen dicipta."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Cap masa pelayan semasa dokumen dikemas kini."
+        }
+      },
+      "required": [
+        "ownerId",
+        "userName",
+        "planTier",
+        "preferredModel",
+        "aiUsageDate",
+        "aiUsageCount",
+        "statePayload",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FamilyRoom": {
+      "title": "FamilyRoom",
+      "description": "Bilik koordinasi pagi keluarga masa nyata untuk berkongsi dan menyelaraskan tugasan pagi ahli keluarga.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pencipta bilik keluarga.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "familyName": {
+          "type": "string",
+          "description": "Nama bilik keluarga (cth. Keluarga Firdaus).",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "joinCode": {
+          "type": "string",
+          "description": "Kod jemputan ringkas 6 aksara untuk menyertai bilik.",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]{4,12}$"
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Senarai UID ahli keluarga berdaftar (maksimum 6 orang)."
+        },
+        "tasks": {
+          "type": "array",
+          "description": "Senarai tugasan pagi bersama keluarga (maksimum 30 tugasan)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Cap masa pelayan semasa bilik dicipta."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Cap masa pelayan semasa bilik dikemas kini."
+        }
+      },
+      "required": [
+        "ownerId",
+        "familyName",
+        "joinCode",
+        "memberUids",
+        "tasks",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Dokumen ruang kerja peribadi bagi setiap pengguna yang disahkan; hanya boleh dibaca dan ditulis oleh pemilik UID itu sendiri."
+    },
+    "/families/{familyId}": {
+      "schema": { "$ref": "#/entities/FamilyRoom" },
+      "description": "Dokumen bilik koordinasi keluarga yang dikongsi secara masa nyata oleh sehingga 6 ahli keluarga berdaftar."
+    }
+  }
+}

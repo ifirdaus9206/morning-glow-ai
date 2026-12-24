@@ -1,0 +1,201 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Hardened Global Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Pillar 2: Validation Blueprint — UserWorkspace
+    function isValidUserWorkspace(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'userName',
+          'planTier',
+          'preferredModel',
+          'aiUsageDate',
+          'aiUsageCount',
+          'statePayload',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'userName',
+          'planTier',
+          'preferredModel',
+          'aiUsageDate',
+          'aiUsageCount',
+          'familyRoomId',
+          'statePayload',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.userName is string
+        && data.userName.size() >= 1
+        && data.userName.size() <= 80
+        && data.planTier is string
+        && data.planTier in ['percuma', 'peribadi', 'keluarga']
+        && data.preferredModel is string
+        && data.preferredModel in ['gemini-3.5-flash-lite', 'gemini-4-hydrogen']
+        && data.aiUsageDate is string
+        && data.aiUsageDate.size() >= 8
+        && data.aiUsageDate.size() <= 20
+        && data.aiUsageCount is int
+        && data.aiUsageCount >= 0
+        && data.aiUsageCount <= 10000
+        && (!('familyRoomId' in data) || (data.familyRoomId is string && data.familyRoomId.size() <= 64))
+        && data.statePayload is map
+        && data.statePayload.keys().size() <= 25
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Pillar 2: Validation Blueprint — FamilyRoom
+    function isValidFamilyRoom(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'familyName',
+          'joinCode',
+          'memberUids',
+          'tasks',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'familyName',
+          'joinCode',
+          'memberUids',
+          'tasks',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.familyName is string
+        && data.familyName.size() >= 1
+        && data.familyName.size() <= 80
+        && data.joinCode is string
+        && data.joinCode.size() >= 4
+        && data.joinCode.size() <= 12
+        && data.joinCode.matches('^[A-Z0-9]{4,12}$')
+        && data.memberUids is list
+        && data.memberUids.size() >= 1
+        && data.memberUids.size() <= 6
+        && data.memberUids[0] is string
+        && data.ownerId in data.memberUids
+        && data.tasks is list
+        && data.tasks.size() <= 30
+        && (data.tasks.size() == 0 || data.tasks[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Collection 1: Private User Workspace (/users/{userId})
+    match /users/{userId} {
+      allow get: if isVerified() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isVerified()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserWorkspace(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserWorkspace(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'userName',
+          'planTier',
+          'preferredModel',
+          'aiUsageDate',
+          'aiUsageCount',
+          'familyRoomId',
+          'statePayload',
+          'updatedAt'
+        ]);
+      allow delete: if isVerified() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    // Collection 2: Shared Real-Time Family Coordination Room (/families/{familyId})
+    match /families/{familyId} {
+      allow get: if isVerified()
+        && isValidId(familyId)
+        && (request.auth.uid in existing().memberUids);
+      allow list: if isVerified()
+        && (request.auth.uid in resource.data.memberUids);
+      allow create: if isVerified()
+        && isValidId(familyId)
+        && familyId == 'fam_' + incoming().joinCode
+        && isValidFamilyRoom(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().memberUids.size() == 1
+        && incoming().memberUids[0] == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(familyId)
+        && isValidFamilyRoom(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().joinCode == existing().joinCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1 (Tier 1 - Owner): Update family name, tasks, or membership
+          (
+            existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['familyName', 'tasks', 'memberUids', 'updatedAt'])
+          )
+          ||
+          // Action 2 (Tier 2 - Family Member): Synchronize shared morning tasks
+          (
+            (request.auth.uid in existing().memberUids)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['tasks', 'updatedAt'])
+          )
+          ||
+          // Action 3 (Join via Secret Room Code): Authenticated verified user appends self to memberUids (max 6)
+          (
+            familyId == 'fam_' + existing().joinCode
+            && !(request.auth.uid in existing().memberUids)
+            && (request.auth.uid in incoming().memberUids)
+            && incoming().memberUids.hasAll(existing().memberUids)
+            && incoming().memberUids.size() == existing().memberUids.size() + 1
+            && incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerified()
+        && isValidId(familyId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

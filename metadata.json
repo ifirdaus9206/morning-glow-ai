@@ -1,0 +1,6 @@
+{
+  "name": "MorningGlow — AI Morning & Family Assistant",
+  "description": "Smart AI morning, family, and household assistant for dynamic schedules, energy tracking, weather-based outfit and breakfast suggestions, self-care, family coordination, and open-topic deep research.",
+  "requestFramePermissions": ["geolocation", "microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
