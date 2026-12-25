@@ -8,10 +8,10 @@ export default function createNextConfig(phase: string): NextConfig {
     distDir: isDevServer ? '.next-dev' : '.next',
     reactStrictMode: true,
     eslint: {
-      ignoreDuringBuilds: true,
+      ignoreDuringBuilds: false,
     },
     typescript: {
-      ignoreBuildErrors: true,
+      ignoreBuildErrors: false,
     },
     onDemandEntries: {
       maxInactiveAge: 15 * 1000,
