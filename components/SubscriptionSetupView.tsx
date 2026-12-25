@@ -442,10 +442,10 @@ export default function SubscriptionSetupView({
 
                     <div className="pt-2 border-t border-[#EFE3D1] dark:border-[#3A3027]">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="font-display text-3xl font-bold font-mono text-[#3B2E26] dark:text-slate-100">
+                        <span className="font-display text-3xl font-bold font-mono text-[#3B2E26] dark:text-slate-200">
                           {formattedPrice}
                         </span>
-                        <span className="text-xs font-medium text-[#6B5A4E] dark:text-slate-300">
+                        <span className="text-xs font-medium text-[#6B5A4E] dark:text-slate-400">
                           / bulan
                         </span>
                       </div>
