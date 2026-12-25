@@ -18,6 +18,20 @@ export function middleware(req: NextRequest) {
     return res;
   }
 
+  // Hadkan saiz muatan JSON API (kecuali muat naik foto/audio) bagi mengekang serangan payload & suntikan prompt besar
+  const contentLength = Number(req.headers.get('content-length') || '0');
+  const isMediaUpload =
+    pathname.includes('photo') || pathname.includes('transcribe') || pathname.includes('audio');
+  if (req.method === 'POST' && !isMediaUpload && contentLength > 32_768) {
+    return NextResponse.json(
+      { error: 'Muatan input terlalu besar. Sila ringkaskan teks anda.' },
+      {
+        status: 400,
+        headers: { 'Cache-Control': 'private, no-store, no-cache, must-revalidate' },
+      }
+    );
+  }
+
   const ip =
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
     req.headers.get('x-real-ip') ||

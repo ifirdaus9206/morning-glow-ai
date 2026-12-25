@@ -121,21 +121,27 @@ function TabLoadingFallback() {
 
 const ScheduleEnergyView = dynamic(() => import('./ScheduleEnergyView'), {
   loading: () => <TabLoadingFallback />,
+  ssr: false,
 });
 const PrepAdvisorView = dynamic(() => import('./PrepAdvisorView'), {
   loading: () => <TabLoadingFallback />,
+  ssr: false,
 });
 const HygieneFamilyView = dynamic(() => import('./HygieneFamilyView'), {
   loading: () => <TabLoadingFallback />,
+  ssr: false,
 });
 const WorkflowBlueprintView = dynamic(() => import('./WorkflowBlueprintView'), {
   loading: () => <TabLoadingFallback />,
+  ssr: false,
 });
 const DeepResearchView = dynamic(() => import('./DeepResearchView'), {
   loading: () => <TabLoadingFallback />,
+  ssr: false,
 });
 const SubscriptionSetupView = dynamic(() => import('./SubscriptionSetupView'), {
   loading: () => <TabLoadingFallback />,
+  ssr: false,
 });
 const OnboardingWizard = dynamic(() => import('./OnboardingWizard'), {
   ssr: false,

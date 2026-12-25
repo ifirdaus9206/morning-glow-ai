@@ -82,7 +82,17 @@ export default function createNextConfig(phase: string): NextConfig {
                 "object-src 'none'",
                 "base-uri 'self'",
                 "frame-ancestors 'self'",
+                'upgrade-insecure-requests',
               ].join('; '),
+            },
+          ],
+        },
+        {
+          source: '/:page(privacy|terms|delete-account|offline)',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'public, s-maxage=300, stale-while-revalidate=3600',
             },
           ],
         },
