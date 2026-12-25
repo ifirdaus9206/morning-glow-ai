@@ -441,9 +441,13 @@ export default function SubscriptionSetupView({
                     </div>
 
                     <div className="pt-2 border-t border-[#EFE3D1] dark:border-[#3A3027]">
-                      <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">Tetapkan Nama</span>
-                        <span className="text-xs text-gray-600 dark:text-gray-300">Pelan Biasa (RM 0)</span>
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="font-display text-3xl font-bold font-mono text-[#3B2E26] dark:text-[#F5EDE4]">
+                          {formattedPrice}
+                        </span>
+                        <span className="text-xs font-medium text-[#6B5A4E] dark:text-[#D5C7B9]">
+                          / bulan
+                        </span>
                       </div>
                       <p className="text-xs text-[#4E8577] dark:text-[#86C3B4] font-medium mt-1 min-h-[18px]">
                         {plan.id === 'percuma'

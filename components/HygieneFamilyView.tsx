@@ -98,23 +98,7 @@ export default function HygieneFamilyView({
   onOpenQuickAdd,
   onDownloadSummaryPdf,
   onDownloadSummaryText,
-  isLoading = false,
-}: HygieneFamilyViewProps & { isLoading?: boolean }) {
-  if (isLoading) {
-    return (
-      <div className="space-y-4 p-4">
-        <div className="h-24 bg-slate-200 dark:bg-slate-800 animate-pulse rounded-xl" />
-        <div className="h-24 bg-slate-200 dark:bg-slate-800 animate-pulse rounded-xl" />
-      </div>
-    );
-  }
-  if (!hygieneItems?.length && !familyTasks?.length) {
-    return (
-      <div className="p-8 text-center text-slate-500 dark:text-slate-400 bg-white dark:bg-[#1A1511] rounded-3xl border border-slate-200 dark:border-[#3A3027]">
-        Tiada data keluarga atau penjagaan diri dijumpai.
-      </div>
-    );
-  }
+}: HygieneFamilyViewProps) {
   const { t, fmt } = useI18n();
   const [activeSubTab, setActiveSubTab] = useState<'suite' | 'hygiene'>('suite');
   const [newHabit, setNewHabit] = useState('');
