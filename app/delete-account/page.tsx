@@ -8,7 +8,11 @@ export const metadata: Metadata = {
     'Arahan rasmi pemadaman akaun dan data pengguna Morning Glow AI untuk pematuhan Google Play Store.',
 };
 
-export default function DeleteAccountPage() {
+export default function FamilyView() {
+  const { data, isLoading, error, refetch } = useFamilyData();
+  if (isLoading) return <SkeletonLoader />;
+  if (error) return <ErrorState onRetry={refetch} />;
+  if (!data || data.length === 0) return <EmptyState onRefresh={refetch} message="Tiada rekod keluarga dijumpai." />;
   return (
     <main className="min-h-screen bg-[#FDF7EE] dark:bg-slate-900 text-[#3B2E26] dark:text-white px-4 py-10">
       <div className="max-w-3xl mx-auto space-y-6 bg-white dark:bg-[#211B16] border border-[#EBDCCB] dark:border-[#3A3027] rounded-3xl p-6 sm:p-10 shadow-sm">
