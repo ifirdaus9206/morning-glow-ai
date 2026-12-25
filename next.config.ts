@@ -40,7 +40,7 @@ export default function createNextConfig(phase: string): NextConfig {
     outputFileTracingExcludes: {
       '*': ['.next-dev/**', 'public/assets/aistudio/**'],
     },
-    productionBrowserSourceMaps: false,
+    productionBrowserSourceMaps: true,
     async headers() {
       return [
         {
