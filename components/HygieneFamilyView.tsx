@@ -448,6 +448,28 @@ export default function HygieneFamilyView({
 
       {/* 1. Personal Hygiene Tracker (shown on Penjagaan Diri sub-tab) */}
       {activeSubTab === 'hygiene' && (
+        (() => {
+          const isLoading = !hygieneItems;
+          const isEmpty = hygieneItems && hygieneItems.length === 0;
+          if (isLoading) {
+            return (
+              <div className="p-4 space-y-4">
+                <div className="animate-pulse h-24 bg-gray-200 dark:bg-gray-800 rounded-lg" />
+                <div className="animate-pulse h-24 bg-gray-200 dark:bg-gray-800 rounded-lg" />
+              </div>
+            );
+          }
+          if (isEmpty) {
+            return (
+              <div className="p-8 text-center text-gray-500 dark:text-gray-400">
+                {t.familyView.noHygieneData || 'Tiada data penjagaan diri dijumpai.'}
+              </div>
+            );
+          }
+          return null;
+        })()
+      )}
+      {activeSubTab === 'hygiene' && !(!hygieneItems || hygieneItems.length === 0) && (
         <section className="bg-[#FFF9F1] dark:bg-[#231C16] border border-[#EFE3D1] dark:border-[#3A3027] rounded-3xl shadow-[0_4px_16px_rgba(92,70,50,0.04)] overflow-hidden">
         <div className="p-6 border-b border-[#F2E7D8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
