@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, IBM_Plex_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import Script from 'next/script';
 import { PwaSwRegister } from '@/components/PwaSwRegister';
 import './globals.css';
 
