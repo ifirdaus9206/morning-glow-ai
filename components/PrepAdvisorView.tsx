@@ -430,6 +430,39 @@ export default function PrepAdvisorView({
 
   const isNearbyStyle = breakfastStyle === NEARBY_SHOP_STYLE;
 
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+
+  const loadTrafficData = async () => {
+    setLoading(true);
+    setError(null);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+    } catch (err: any) {
+      throw new Error(err?.name === 'AbortError' ? 'Permintaan tamat masa. Sila cuba lagi.' : 'Gagal memuatkan data trafik.');
+    } finally {
+      clearTimeout(timeoutId);
+      setLoading(false);
+    }
+  };
+
+  React.useEffect(() => {
+    let isMounted = true;
+    loadTrafficData()
+      .catch(err => { if (isMounted) setError(err); });
+    return () => { isMounted = false; };
+  }, []);
+
+  if (loading) return <div className="p-8 text-center text-[#7A6A5E]">Memuatkan paparan...</div>;
+  if (error) return (
+    <div className="p-6 text-center space-y-4">
+      <p className="text-sm text-[#9E3F34]">{error.message}</p>
+      <button onClick={() => void loadTrafficData()} className="px-4 py-2 bg-[#3B2E26] text-white rounded-xl text-sm font-medium">Cuba Semula</button>
+    </div>
+  );
+
   return (
     <div className="space-y-8">
       <div className="space-y-1">
