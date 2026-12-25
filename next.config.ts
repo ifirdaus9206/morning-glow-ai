@@ -25,6 +25,7 @@ export default function createNextConfig(phase: string): NextConfig {
     },
     // Allow access to remote image placeholder.
     images: {
+      formats: ['image/avif', 'image/webp'],
       remotePatterns: [
         {
           protocol: 'https',
@@ -62,7 +63,7 @@ export default function createNextConfig(phase: string): NextConfig {
             },
             {
               key: 'Permissions-Policy',
-              value: 'camera=(), microphone=(self), geolocation=(self)',
+              value: 'camera=(), usb=(), microphone=(self), geolocation=(self)',
             },
             {
               key: 'X-XSS-Protection',
