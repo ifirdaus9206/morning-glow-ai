@@ -192,15 +192,14 @@ export default function OnboardingWizard({
         {step === 3 && (
           <div className="space-y-4">
             <p className="text-sm text-[#6B5A4E] dark:text-[#B8A89A]">
-              Pilih pelan permulaan anda dan tentukan sama ada mahu mula kosong atau dengan contoh
-              data pantas.
+              Anda akan bermula secara <strong>Percuma (Pelan Biasa)</strong>. Jika pilih <strong>Pro</strong> atau <strong>Keluarga</strong>, anda akan terus dibawa ke halaman pembayaran FPX ToyyibPay untuk pengaktifan rasmi.
             </p>
             <div className="grid grid-cols-3 gap-2">
               {(
                 [
-                  { id: 'percuma', label: 'Biasa', sub: 'RM 0 · 8 iklan/hr' },
-                  { id: 'peribadi', label: 'Pro', sub: 'RM 24/bln Thn' },
-                  { id: 'keluarga', label: 'Keluarga', sub: 'RM 55/bln Thn' },
+                  { id: 'percuma', label: 'Biasa', sub: 'RM 0 · Percuma' },
+                  { id: 'peribadi', label: '🔒 Pro', sub: 'Bayar FPX' },
+                  { id: 'keluarga', label: '🔒 Keluarga', sub: 'Bayar FPX' },
                 ] as const
               ).map((p) => (
                 <button

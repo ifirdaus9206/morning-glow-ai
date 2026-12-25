@@ -3073,12 +3073,17 @@ export default function SinarPagiApp() {
     const freshOrigin = detectedOriginCoords?.label || selectedCity || '';
     const baseState = payload.loadDemo ? DEMO_SAMPLE_STATE : INITIAL_APP_STATE;
     const finalName = payload.userName || baseState.userName;
+    const wantsPaidPlan = payload.planTier === 'peribadi' || payload.planTier === 'keluarga';
     setNameDraft(finalName);
     setState((prev) => ({
       ...baseState,
       userName: finalName,
       language: payload.language,
-      planTier: payload.planTier,
+      // Kunci keselamatan: pengguna baharu sentiasa bermula pada 'percuma' sehingga bayaran FPX ToyyibPay disahkan
+      planTier:
+        prev.planTier === 'peribadi' || prev.planTier === 'keluarga'
+          ? prev.planTier
+          : 'percuma',
       customPlanPrices: prev.customPlanPrices ?? INITIAL_APP_STATE.customPlanPrices,
       uiPreferences: {
         ...INITIAL_APP_STATE.uiPreferences!,
@@ -3096,6 +3101,14 @@ export default function SinarPagiApp() {
       },
       aiUsageDate: getTodayDateKey(),
     }));
+    if (wantsPaidPlan) {
+      setActiveSection('tetapan');
+      setPaymentBanner({
+        type: 'pending',
+        message:
+          'Sila lengkapkan bayaran FPX ToyyibPay di bawah untuk mengaktifkan pelan Pro / Keluarga anda.',
+      });
+    }
   };
 
   const handleDismissOnboarding = () => {
