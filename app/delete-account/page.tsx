@@ -8,6 +8,26 @@ export const metadata: Metadata = {
     'Arahan rasmi pemadaman akaun dan data pengguna Morning Glow AI untuk pematuhan Google Play Store.',
 };
 
+import { Suspense } from 'react';
+
+function SkeletonLoader({ count = 3 }: { count?: number }) {
+  return (
+    <div className="space-y-4 animate-pulse">
+      {Array.from({ length: count }).map((_, i) => (
+        <div key={i} className="h-20 bg-[#EFE3D1] dark:bg-[#3A3027] rounded-2xl" />
+      ))}
+    </div>
+  );
+}
+
+function ErrorMessage({ message }: { message: string }) {
+  return (
+    <div className="p-4 rounded-xl bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-sm">
+      {message}
+    </div>
+  );
+}
+
 export default function DeleteAccountPage() {
   return (
     <main className="min-h-screen bg-[#FDF7EE] dark:bg-[#171311] text-[#3B2E26] dark:text-[#F6EEE4] px-4 py-10">
