@@ -1,28 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, IBM_Plex_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { PwaSwRegister } from '@/components/PwaSwRegister';
 import './globals.css';
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-plus-jakarta',
-});
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  display: 'swap',
-  variable: '--font-bricolage',
-});
-
-const ibmMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  display: 'swap',
-  variable: '--font-ibm-mono',
-});
 
 export const viewport: Viewport = {
   themeColor: '#EE855E',
@@ -69,11 +47,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ms"
-      suppressHydrationWarning
-      className={`${plusJakarta.variable} ${bricolage.variable} ${ibmMono.variable}`}
-    >
+    <html lang="ms" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        />
+      </head>
       <body className="font-sans antialiased bg-[#FDF7EE] text-[#3B2E26] dark:bg-[#171311] dark:text-[#F6EEE4] selection:bg-[#FAD4BE] selection:text-[#3B2E26] transition-colors">
         <PwaSwRegister />
         {children}
