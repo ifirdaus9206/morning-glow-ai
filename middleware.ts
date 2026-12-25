@@ -13,7 +13,9 @@ export function middleware(req: NextRequest) {
   }
   // Jangan sekat webhook rasmi ToyyibPay
   if (pathname.startsWith('/api/payments/toyyibpay/callback')) {
-    return NextResponse.next();
+    const res = NextResponse.next();
+    res.headers.set('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+    return res;
   }
 
   const ip =
@@ -30,7 +32,13 @@ export function middleware(req: NextRequest) {
     if (entry.count > MAX_REQ_PER_WINDOW) {
       return NextResponse.json(
         { error: 'Terlalu banyak permintaan dalam masa singkat. Sila cuba semula dalam 1 minit.' },
-        { status: 429, headers: { 'Retry-After': '60' } }
+        {
+          status: 429,
+          headers: {
+            'Retry-After': '60',
+            'Cache-Control': 'private, no-store, no-cache, must-revalidate',
+          },
+        }
       );
     }
   }
@@ -42,7 +50,9 @@ export function middleware(req: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  const res = NextResponse.next();
+  res.headers.set('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+  return res;
 }
 
 export const config = {

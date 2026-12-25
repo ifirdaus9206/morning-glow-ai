@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, IBM_Plex_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { PwaSwRegister } from '@/components/PwaSwRegister';
 import './globals.css';
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -31,13 +32,20 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://morningglowai.fzhab.online'),
-  title: 'MorningGlow AI — Pembantu Pagi & Rutin Pintar | Smart Morning & Family AI',
+  title: 'Morning Glow AI — Pembantu Pagi & Rutin',
   description:
     'Pembantu pagi, rutin harian & keluarga AI (BM & EN) untuk pelajar, profesional & keluarga: jadual dinamik, tenaga, cuaca, trafik live dan penyelidikan AI. Smart AI morning assistant for schedules, energy, weather & deep research.',
+  alternates: {
+    canonical: '/',
+    languages: {
+      'ms-MY': '/',
+      en: '/',
+    },
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'MorningGlow',
+    title: 'Morning Glow AI',
   },
   icons: {
     icon: [
@@ -47,7 +55,7 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-touch-icon.png?v=5', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
-    title: 'MorningGlow AI — Smart Morning, Routine & Family Assistant (BM & EN)',
+    title: 'Morning Glow AI — Pembantu Pagi & Rutin (BM & EN)',
     description:
       'Susun rutin pagi, jadual harian, tenaga & keluarga anda dengan AI. Plan your morning, school/work routine, energy & family effortlessly with AI.',
     type: 'website',
@@ -67,6 +75,7 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${bricolage.variable} ${ibmMono.variable}`}
     >
       <body className="font-sans antialiased bg-[#FDF7EE] text-[#3B2E26] dark:bg-[#171311] dark:text-[#F6EEE4] selection:bg-[#FAD4BE] selection:text-[#3B2E26] transition-colors">
+        <PwaSwRegister />
         {children}
         <footer className="border-t border-[#EFE3D1] dark:border-[#2C241E] bg-[#FDF7EE] dark:bg-[#171311] px-4 py-4 text-center text-xs text-[#7A6A5E] dark:text-[#A99A8D]">
           <nav

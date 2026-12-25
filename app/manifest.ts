@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'MorningGlow — Pembantu Pagi & Keluarga AI',
-    short_name: 'MorningGlow',
+    name: 'Morning Glow AI — Pembantu Pagi & Keluarga',
+    short_name: 'Morning Glow',
     description:
       'Pembantu Pagi, Keluarga & Rumah Tangga AI dengan jadual dinamik, trafik Peta Live, 10 modul keluarga & penyelidikan AI terbuka.',
     start_url: '/',

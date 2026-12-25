@@ -1173,6 +1173,42 @@ export default function SubscriptionSetupView({
               )}
             </div>
           </div>
+
+          {/* Privacy & Account Deletion (Google Play Data Safety) */}
+          <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <Info className="w-5 h-5 text-[#2E7D5E] dark:text-[#6EE7B7] mt-0.5 shrink-0" />
+              <div>
+                <p className="text-sm font-bold text-[#3B2E26] dark:text-[#F5EDE4]">
+                  Privasi &amp; Pemadaman Akaun (Google Play)
+                </p>
+                <p className="text-xs text-[#6B5A4E] dark:text-[#B8A89A]">
+                  Semak Dasar Privasi, Terma Penggunaan, atau padam akaun &amp; data anda secara kekal.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="/privacy"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border border-[#EBDCCB] dark:border-[#3A3027] bg-white dark:bg-[#1A1511] text-[#3B2E26] dark:text-[#F5EDE4] hover:opacity-90"
+              >
+                Dasar Privasi
+              </a>
+              <a
+                href="/terms"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border border-[#EBDCCB] dark:border-[#3A3027] bg-white dark:bg-[#1A1511] text-[#3B2E26] dark:text-[#F5EDE4] hover:opacity-90"
+              >
+                Terma
+              </a>
+              <a
+                href="/delete-account"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border border-[#F0C2BA] dark:border-[#6B332C] bg-[#FDF1EE] dark:bg-[#3A1E1B] text-[#9E3F34] dark:text-[#F5B0A6] hover:opacity-90"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Padam Akaun &amp; Data</span>
+              </a>
+            </div>
+          </div>
         </section>
       )}
     </div>
