@@ -1062,19 +1062,19 @@ export default function MorningOverview({
               value={quickTime}
               onChange={(e) => setQuickTime(e.target.value)}
               aria-label={t.scheduleView.startTime}
-              className="sm:w-28 px-3 py-2 font-mono tabular-nums text-sm text-[#3B2E26] bg-[#FDF7EE] border border-[#EBDCCB] rounded-xl focus:outline-none focus:bg-white focus:border-[#6FA69A]"
+              className="sm:w-32 min-h-[48px] px-4 py-2 font-mono tabular-nums text-base text-[#3B2E26] bg-[#FDF7EE] border border-[#EBDCCB] rounded-xl focus:outline-none focus:bg-white focus:border-[#6FA69A]"
             />
             <input
               type="text"
               value={quickTitle}
               onChange={(e) => setQuickTitle(e.target.value)}
               placeholder={t.dynamic.quickAddPlaceholder}
-              className="flex-1 min-w-0 px-3.5 py-2 text-sm text-[#3B2E26] bg-[#FDF7EE] border border-[#EBDCCB] rounded-xl placeholder:text-[#A49486] focus:outline-none focus:bg-white focus:border-[#6FA69A]"
+              className="flex-1 min-w-0 min-h-[48px] px-4 py-2 text-base text-[#3B2E26] bg-[#FDF7EE] border border-[#EBDCCB] rounded-xl placeholder:text-[#A49486] focus:outline-none focus:bg-white focus:border-[#6FA69A]"
             />
             <button
               type="submit"
               disabled={!quickTitle.trim()}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#6FA69A] hover:bg-[#5B9185] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-4 py-2 text-base font-semibold text-white bg-[#6FA69A] hover:bg-[#5B9185] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >
               <Plus className="w-4 h-4" />
               <span>{t.dynamic.quickAddBtn}</span>
@@ -1082,19 +1082,25 @@ export default function MorningOverview({
           </form>
 
           {/* Inline Dynamic AI Adjustment Input */}
-          <form onSubmit={handleSubmitChange} className="pt-3 border-t border-[#F2E7D8] space-y-2.5">
+          <form
+            onSubmit={handleSubmitChange}
+            aria-busy={replanning}
+            className="pt-3 border-t border-[#F2E7D8] space-y-2.5"
+          >
             <div className="flex flex-col sm:flex-row gap-2.5">
               <input
                 type="text"
                 value={changeInput}
                 onChange={(e) => setChangeInput(e.target.value)}
+                disabled={replanning}
+                aria-invalid={Boolean(replanError)}
                 placeholder={t.overview.changePlaceholder}
-                className="flex-1 min-w-0 px-4 py-2.5 text-sm text-[#3B2E26] bg-[#FDF7EE] border border-[#EBDCCB] rounded-2xl placeholder:text-[#A49486] focus:outline-none focus:bg-white focus:border-[#EE855E]"
+                className="flex-1 min-w-0 min-h-[48px] px-4 py-2.5 text-base text-[#3B2E26] bg-[#FDF7EE] border border-[#EBDCCB] rounded-2xl placeholder:text-[#A49486] focus:outline-none focus:bg-white focus:border-[#EE855E] disabled:opacity-60"
               />
               <button
                 type="submit"
                 disabled={replanning || !changeInput.trim()}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#EE855E] hover:bg-[#DF724A] rounded-2xl shadow-[0_4px_10px_rgba(238,133,94,0.28)] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 text-base font-semibold text-white bg-[#EE855E] hover:bg-[#DF724A] rounded-2xl shadow-[0_4px_10px_rgba(238,133,94,0.28)] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
               >
                 {replanning ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -1104,12 +1110,19 @@ export default function MorningOverview({
                 <span>{t.overview.adjustAiBtn}</span>
               </button>
             </div>
+            <p className="text-xs text-[#8C7B6E] dark:text-[#A9988A]">
+              Percuma untuk mula · Tiada kad kredit diperlukan · Data rutin anda dilindungi.
+            </p>
             {replanSummary && (
-              <p className="text-sm text-[#4C7A6F] font-medium">
+              <p role="status" className="text-sm text-[#4C7A6F] font-medium">
                 {t.overview.aiAdjustmentPrefix}: {replanSummary}
               </p>
             )}
-            {replanError && <p className="text-sm text-[#B44A3C]">{replanError}</p>}
+            {replanError && (
+              <p role="alert" className="text-sm text-[#B44A3C]">
+                {replanError}
+              </p>
+            )}
           </form>
         </div>
 
@@ -1186,13 +1199,13 @@ export default function MorningOverview({
                 value={newCarryLabel}
                 onChange={(e) => setNewCarryLabel(e.target.value)}
                 placeholder={t.overview.carryPlaceholder}
-                className="flex-1 min-w-0 px-3.5 py-2 text-sm text-[#3B2E26] bg-[#FDF7EE] border border-[#EBDCCB] rounded-xl focus:outline-none focus:bg-white focus:border-[#72A699]"
+                className="flex-1 min-w-0 min-h-[48px] px-4 py-2 text-base text-[#3B2E26] bg-[#FDF7EE] border border-[#EBDCCB] rounded-xl focus:outline-none focus:bg-white focus:border-[#72A699]"
               />
               <button
                 type="submit"
                 disabled={!newCarryLabel.trim()}
                 aria-label={t.overview.carryPlaceholder}
-                className="inline-flex items-center justify-center px-3.5 py-2 text-sm font-semibold text-white bg-[#6FA69A] hover:bg-[#5B9286] rounded-xl transition-colors shrink-0 cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center justify-center min-h-[48px] min-w-[48px] px-4 py-2 text-base font-semibold text-white bg-[#6FA69A] hover:bg-[#5B9286] rounded-xl transition-colors shrink-0 cursor-pointer disabled:opacity-50"
               >
                 <Plus className="w-4 h-4" />
               </button>

@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://morningglowai.fzhab.online'),
-  title: 'Morning Glow AI — Pembantu Pagi & Rutin',
+  title: 'Morning Glow AI — Pembantu Pagi dan Rutin',
   description:
     'Pembantu pagi, rutin harian & keluarga AI (BM & EN) untuk pelajar, profesional & keluarga: jadual dinamik, tenaga, cuaca, trafik live dan penyelidikan AI. Smart AI morning assistant for schedules, energy, weather & deep research.',
   alternates: {
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-touch-icon.png?v=5', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
-    title: 'Morning Glow AI — Pembantu Pagi & Rutin (BM & EN)',
+    title: 'Morning Glow AI — Pembantu Pagi dan Rutin (BM / EN)',
     description:
       'Susun rutin pagi, jadual harian, tenaga & keluarga anda dengan AI. Plan your morning, school/work routine, energy & family effortlessly with AI.',
     type: 'website',
