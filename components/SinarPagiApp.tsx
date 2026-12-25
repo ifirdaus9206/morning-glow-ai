@@ -397,6 +397,16 @@ export default function SinarPagiApp() {
   const [state, setState] = useState<MorningAppState>(INITIAL_APP_STATE);
   const [hydrated, setHydrated] = useState(false);
   const [selectedDate, setSelectedDate] = useState<string>(() => getLocalDateKey());
+  const hasSyncedInitialDateRef = useRef(false);
+
+  // Pastikan tarikh lalai sentiasa selari dengan tarikh tempatan Malaysia (elak tarikh semalam akibat SSR UTC / lewat tengah malam)
+  useEffect(() => {
+    const localToday = getLocalDateKey(new Date());
+    if (!hasSyncedInitialDateRef.current) {
+      hasSyncedInitialDateRef.current = true;
+      setSelectedDate((prev) => (prev < localToday ? localToday : prev));
+    }
+  }, []);
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState(INITIAL_APP_STATE.userName);
 
@@ -3531,16 +3541,16 @@ export default function SinarPagiApp() {
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <div className="flex items-center gap-2 text-sm min-w-0">
-                <span className="font-display font-bold text-[#3B2E26] dark:text-[#F6EEE4] lg:hidden whitespace-nowrap">
-                  MorningGlow
+              <div className="flex items-center gap-1.5 sm:gap-2 text-sm min-w-0 flex-1 overflow-hidden">
+                <span className="font-display font-bold text-[#3B2E26] dark:text-[#F6EEE4] lg:hidden truncate">
+                  Morning Glow
                 </span>
-                <span className="text-[#D4C4B0] dark:text-[#5E5248] lg:hidden">/</span>
+                <span className="hidden sm:inline text-[#D4C4B0] dark:text-[#5E5248] lg:hidden shrink-0">/</span>
                 <span className="hidden lg:inline font-display font-bold text-[#3B2E26] dark:text-[#F6EEE4] text-base whitespace-nowrap">
-                  MorningGlow
+                  Morning Glow
                 </span>
                 <span className="hidden lg:inline text-[#D4C4B0] dark:text-[#5E5248]">/</span>
-                <span className="font-medium text-[#7A6A5E] dark:text-[#B9A99B] truncate">
+                <span className="hidden sm:inline font-medium text-[#5A4B40] dark:text-[#C5B6A8] truncate">
                   {t.nav[currentNavMeta.id].breadcrumb}
                 </span>
               </div>

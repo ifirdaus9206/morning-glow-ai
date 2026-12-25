@@ -794,10 +794,10 @@ export default function PrepAdvisorView({
               className="w-full h-full object-cover"
             />
           </div>
-          <p className="text-xs font-semibold text-[#5A4B40]">
-            {t.prepView.outfitSelectedStyle}: {outfitActivity}
+          <p className="text-xs font-semibold text-[#5A4B40] dark:text-[#D4C5B9]">
+            {t.prepView.outfitSelectedStyle.replace(/:+$/, '')}: {outfitActivity}
           </p>
-          <p className="text-xs text-[#8C7B6E] font-mono tabular-nums">
+          <p className="text-xs sm:text-[13px] text-[#5A4B40] dark:text-[#D4C5B9] font-mono tabular-nums">
             {weather
               ? `${weather.city} · ${weather.tempC}°C · ${t.overview.kpiRain} ${weather.rainChance}%`
               : t.overview.detectingLocation}
@@ -930,19 +930,25 @@ export default function PrepAdvisorView({
               />
             )}
           </div>
-          <p className="text-xs font-semibold text-[#5A4B40] truncate">
+          <p className="text-xs font-semibold text-[#5A4B40] dark:text-[#D4C5B9] truncate">
             {photoPreviewUrl && ingredientPhotoAnalysis
               ? fmt(t.prepView.photoDetectedTitle, {
                   count: ingredientPhotoAnalysis.ingredientCount,
                 })
               : selectedBreakfastIdx !== null && breakfastOptions[selectedBreakfastIdx]
                 ? breakfastOptions[selectedBreakfastIdx].name
-                : `${t.prepView.outfitSelectedStyle}: ${isNearbyStyle ? t.prepView.nearbyShopStyle : breakfastStyle}`}
+                : `${t.prepView.outfitSelectedStyle.replace(/:+$/, '')}: ${isNearbyStyle ? t.prepView.nearbyShopStyle : breakfastStyle}`}
           </p>
-          <p className="text-xs text-[#8C7B6E] font-mono tabular-nums">
-            {breakfastBudgetRM > 0 ? `${t.prepView.breakfastBudget}: ${breakfastBudgetRM}` : '--'} ·{' '}
-            {isNearbyStyle ? nearbyEateries.length : breakfastOptions.length}
-          </p>
+          {(breakfastBudgetRM > 0 || (isNearbyStyle ? nearbyEateries.length : breakfastOptions.length) > 0) ? (
+            <p className="text-xs sm:text-[13px] text-[#5A4B40] dark:text-[#D4C5B9] font-mono tabular-nums">
+              {breakfastBudgetRM > 0 ? `${t.prepView.breakfastBudget}: RM ${breakfastBudgetRM} · ` : ''}
+              {isNearbyStyle ? `${nearbyEateries.length} kedai` : `${breakfastOptions.length} cadangan`}
+            </p>
+          ) : (
+            <p className="text-xs text-[#6B5A4E] dark:text-[#B8A89A]">
+              Tekan butang di sebelah untuk cadangan menu &amp; anggaran bajet AI.
+            </p>
+          )}
         </div>
 
         <div className="flex-1 min-w-0 space-y-5 w-full">
