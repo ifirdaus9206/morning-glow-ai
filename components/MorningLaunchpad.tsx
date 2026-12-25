@@ -137,7 +137,7 @@ export default function MorningLaunchpad({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="font-display text-lg sm:text-xl font-bold text-[#3B2E26] dark:text-[#F6EEE4]">
-            Pelancar Pagi 30 Saat
+            Morning Glow - Pelancar Pagi 30 Saat
           </h2>
           <p className="text-xs sm:text-sm text-[#7A6A5E] dark:text-[#B9A99B]">
             Tiga tindakan paling penting, kiraan masa bertolak, dan semak tenaga dalam satu pandangan.
