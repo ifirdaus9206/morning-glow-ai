@@ -42,6 +42,7 @@ export default function createNextConfig(phase: string): NextConfig {
     },
     productionBrowserSourceMaps: false,
     poweredByHeader: false,
+    compress: true,
     async headers() {
       return [
         {
