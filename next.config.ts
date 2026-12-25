@@ -68,6 +68,21 @@ export default function createNextConfig(phase: string): NextConfig {
               key: 'X-XSS-Protection',
               value: '1; mode=block',
             },
+            {
+              key: 'Content-Security-Policy',
+              value: [
+                "default-src 'self'",
+                "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://maps.googleapis.com https://ep2.adtrafficquality.google",
+                "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+                "font-src 'self' data: https://fonts.gstatic.com",
+                "img-src 'self' data: blob: https:",
+                "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://toyyibpay.com https://dev.toyyibpay.com https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google",
+                "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://toyyibpay.com https://dev.toyyibpay.com",
+                "object-src 'none'",
+                "base-uri 'self'",
+                "frame-ancestors 'self'",
+              ].join('; '),
+            },
           ],
         },
       ];

@@ -1,5 +1,27 @@
 import type { Metadata, Viewport } from 'next';
+import { Bricolage_Grotesque, IBM_Plex_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-plus-jakarta',
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-bricolage',
+});
+
+const ibmMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-ibm-mono',
+});
 
 export const viewport: Viewport = {
   themeColor: '#EE855E',
@@ -8,9 +30,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'MorningGlow — Pembantu Pagi, Keluarga & Rumah Tangga AI',
+  metadataBase: new URL('https://morningglowai.fzhab.online'),
+  title: 'MorningGlow AI — Pembantu Pagi & Rutin Pintar | Smart Morning & Family AI',
   description:
-    'Pembantu Pagi & Keluarga AI dengan jadual dinamik, 10 modul keluarga & rumah tangga, cuaca, pakaian, sarapan, trafik live dan penyelidikan mendalam AI.',
+    'Pembantu pagi, rutin harian & keluarga AI (BM & EN) untuk pelajar, profesional & keluarga: jadual dinamik, tenaga, cuaca, trafik live dan penyelidikan AI. Smart AI morning assistant for schedules, energy, weather & deep research.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -18,16 +41,17 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/pwa-192x192.png?v=2', sizes: '192x192', type: 'image/png' },
-      { url: '/pwa-512x512.png?v=2', sizes: '512x512', type: 'image/png' },
+      { url: '/pwa-192x192.png?v=5', sizes: '192x192', type: 'image/png' },
+      { url: '/pwa-512x512.png?v=5', sizes: '512x512', type: 'image/png' },
     ],
-    apple: [{ url: '/apple-touch-icon.png?v=2', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/apple-touch-icon.png?v=5', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
-    title: 'MorningGlow — Pembantu Pagi, Keluarga & Rumah Tangga AI',
+    title: 'MorningGlow AI — Smart Morning, Routine & Family Assistant (BM & EN)',
     description:
-      'Susun pagi, anak, keluarga dan rumah tangga anda secara menyeluruh dengan bantuan AI.',
+      'Susun rutin pagi, jadual harian, tenaga & keluarga anda dengan AI. Plan your morning, school/work routine, energy & family effortlessly with AI.',
     type: 'website',
+    url: 'https://morningglowai.fzhab.online',
   },
 };
 
@@ -37,23 +61,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ms" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-        />
-      </head>
+    <html
+      lang="ms"
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${bricolage.variable} ${ibmMono.variable}`}
+    >
       <body className="font-sans antialiased bg-[#FDF7EE] text-[#3B2E26] dark:bg-[#171311] dark:text-[#F6EEE4] selection:bg-[#FAD4BE] selection:text-[#3B2E26] transition-colors">
         {children}
         <footer className="border-t border-[#EFE3D1] dark:border-[#2C241E] bg-[#FDF7EE] dark:bg-[#171311] px-4 py-4 text-center text-xs text-[#7A6A5E] dark:text-[#A99A8D]">
-          <nav aria-label="Pautan Rasmi Morning Glow AI" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
-            <a href="/" className="hover:underline">Utama</a>
-            <a href="/privacy" className="hover:underline">Dasar Privasi (Privacy Policy)</a>
-            <a href="/delete-account" className="hover:underline">Padam Akaun &amp; Data</a>
+          <nav
+            aria-label="Pautan Rasmi Morning Glow AI"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5"
+          >
+            <a href="/" className="hover:underline">Utama / Home</a>
+            <a href="/privacy" className="hover:underline">Dasar Privasi / Privacy Policy</a>
+            <a href="/terms" className="hover:underline">Terma / Terms</a>
+            <a href="/delete-account" className="hover:underline">Padam Akaun / Delete Account</a>
+            <a href="/offline" className="hover:underline">Mod Luar Talian / Offline</a>
             <a href="https://fzhab.online" className="hover:underline">Bersama FZ (fzhab.online)</a>
           </nav>
         </footer>
