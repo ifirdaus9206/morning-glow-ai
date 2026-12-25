@@ -445,7 +445,6 @@ export default function SubscriptionSetupView({
                         <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">Tetapkan Nama</span>
                         <span className="text-xs text-gray-600 dark:text-gray-300">Pelan Biasa (RM 0)</span>
                       </div>
-                      </div>
                       <p className="text-xs text-[#4E8577] dark:text-[#86C3B4] font-medium mt-1 min-h-[18px]">
                         {plan.id === 'percuma'
                           ? 'Percuma selamanya dengan 8 iklan ringan/hari'
