@@ -34,6 +34,12 @@ export default function createNextConfig(phase: string): NextConfig {
           port: '',
           pathname: '/**',
         },
+        {
+          protocol: 'https',
+          hostname: 'images.unsplash.com',
+          port: '',
+          pathname: '/**',
+        },
       ],
     },
     serverExternalPackages: ['@google/genai'],
