@@ -192,32 +192,6 @@ export default function LiveTrafficMap({
   const [recenterSignal, setRecenterSignal] = useState(0);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [mapRetryKey, setMapRetryKey] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
-
-  const handleRetry = () => {
-    setIsLoading(true);
-    setLoadError(null);
-    setMapRetryKey((k) => k + 1);
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [mapRetryKey]);
-
-  if (isLoading) {
-    return (
-      <div className="p-6 space-y-4 animate-pulse bg-[#FDF7EE] rounded-2xl border border-[#E8DAC6]">
-        <div className="h-6 bg-gray-200 rounded w-1/3"></div>
-        <div className="h-32 bg-gray-100 rounded"></div>
-        <button onClick={handleRetry} className="px-4 py-2 bg-[#EE855E] text-white rounded text-sm cursor-pointer">
-          Cuba Semula
-        </button>
-      </div>
-    );
-  }
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
