@@ -36,7 +36,7 @@ export default function createNextConfig(phase: string): NextConfig {
     },
     serverExternalPackages: ['@google/genai'],
     outputFileTracingExcludes: {
-      '*': ['node_modules/**', '.next-dev/**', 'public/assets/aistudio/**'],
+      '*': ['.next-dev/**', 'public/assets/aistudio/**'],
     },
     productionBrowserSourceMaps: false,
     async headers() {
