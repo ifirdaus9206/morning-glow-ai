@@ -31,7 +31,7 @@ export default function createNextConfig(phase: string): NextConfig {
           protocol: 'https',
           hostname: 'picsum.photos',
           port: '',
-          pathname: '/**', // This allows any path under the hostname
+          pathname: '/**',
         },
       ],
     },
