@@ -41,6 +41,7 @@ export default function createNextConfig(phase: string): NextConfig {
       '*': ['.next-dev/**', 'public/assets/aistudio/**'],
     },
     productionBrowserSourceMaps: false,
+    poweredByHeader: false,
     async headers() {
       return [
         {
