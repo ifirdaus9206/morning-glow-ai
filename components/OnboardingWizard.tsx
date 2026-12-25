@@ -49,9 +49,19 @@ export default function OnboardingWizard({
 
   if (!open) return null;
 
+  const sanitizeNickname = (raw: string) =>
+    raw
+      .replace(/[<>`"'\\]/g, '')
+      .replace(/[\u0000-\u001F\u007F]/g, '')
+      .trim()
+      .slice(0, 32);
+
+  const isEn = language === 'en';
+
   const handleFinish = () => {
+    const cleanName = sanitizeNickname(userName) || (isEn ? 'Friend' : 'Rakan');
     onComplete({
-      userName: userName.trim(),
+      userName: cleanName,
       language,
       bedTime,
       firstCommitment,
@@ -70,10 +80,10 @@ export default function OnboardingWizard({
             </span>
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#EE855E]">
-                Langkah {step} daripada 3
+                {isEn ? `Step ${step} of 3` : `Langkah ${step} daripada 3`}
               </p>
               <h2 className="font-display text-xl font-bold text-[#3B2E26] dark:text-[#F5EDE4]">
-                Mula Pantas MorningGlow
+                {isEn ? 'Morning Glow Quick Start' : 'Mula Pantas Morning Glow'}
               </h2>
             </div>
           </div>
@@ -101,32 +111,47 @@ export default function OnboardingWizard({
 
         {step === 1 && (
           <div className="space-y-4">
-            <p className="text-sm text-[#6B5A4E] dark:text-[#B8A89A]">
-              Peribadikan nama panggilan dan bahasa pilihan anda untuk pengalaman MorningGlow yang
-              tenang setiap pagi.
+            <p className="text-sm text-[#5A4B40] dark:text-[#C5B6A8]">
+              {isEn
+                ? 'Choose your nickname and language for your morning routine.'
+                : 'Pilih nama panggilan dan bahasa untuk rutin pagi anda.'}
             </p>
             <div>
               <label className="block text-xs font-semibold text-[#5A4B40] dark:text-[#D4C5B9] mb-1">
-                Nama Panggilan Anda
+                {isEn ? 'Your Nickname' : 'Nama Panggilan Anda'}
               </label>
               <input
                 type="text"
+                maxLength={32}
                 value={userName}
-                onChange={(e) => setUserName(e.target.value)}
-                placeholder="cth: Firdaus / Aina"
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-white dark:bg-[#1A1511] border border-[#EBDCCB] dark:border-[#3A3027] text-[#3B2E26] dark:text-[#F5EDE4]"
+                onChange={(e) => setUserName(e.target.value.slice(0, 32))}
+                placeholder={isEn ? 'e.g. Firdaus / Aina (optional)' : 'cth: Firdaus / Aina (pilihan)'}
+                className="w-full min-h-[48px] px-4 py-2.5 text-base rounded-xl bg-white dark:bg-[#1A1511] border border-[#EBDCCB] dark:border-[#3A3027] text-[#3B2E26] dark:text-[#F5EDE4] outline-none focus:ring-2 focus:ring-[#EE855E] focus:border-[#EE855E]"
               />
+              <p className="mt-1 text-[11px] text-[#7A6A5E] dark:text-[#A99A8D]">
+                {isEn
+                  ? 'Leave blank to continue as "Friend" (max 32 characters).'
+                  : 'Biarkan kosong untuk teruskan sebagai "Rakan" (maks 32 aksara).'}
+              </p>
             </div>
             <div>
               <label className="block text-xs font-semibold text-[#5A4B40] dark:text-[#D4C5B9] mb-1">
-                Bahasa Pilihan
+                {isEn ? 'Preferred Language' : 'Bahasa Pilihan'}
               </label>
               <div className="relative flex items-center">
                 <Globe className="w-4 h-4 text-[#6FA69A] absolute start-3 pointer-events-none" />
                 <select
                   value={language}
-                  onChange={(e) => setLanguage(e.target.value as AppLanguage)}
-                  className="w-full ps-9 pe-3.5 py-2.5 text-sm rounded-xl bg-white dark:bg-[#1A1511] border border-[#EBDCCB] dark:border-[#3A3027] text-[#3B2E26] dark:text-[#F5EDE4]"
+                  onChange={(e) => {
+                    const nextLang = e.target.value as AppLanguage;
+                    setLanguage(nextLang);
+                    try {
+                      localStorage.setItem('morningglow_lang', nextLang);
+                    } catch {
+                      // ignore storage errors
+                    }
+                  }}
+                  className="w-full min-h-[48px] ps-9 pe-4 py-2.5 text-base rounded-xl bg-white dark:bg-[#1A1511] border border-[#EBDCCB] dark:border-[#3A3027] text-[#3B2E26] dark:text-[#F5EDE4] outline-none focus:ring-2 focus:ring-[#EE855E] focus:border-[#EE855E]"
                 >
                   {GLOBAL_LANGUAGES.map((lang) => (
                     <option key={lang.code} value={lang.code}>
@@ -236,28 +261,39 @@ export default function OnboardingWizard({
           <button
             type="button"
             onClick={step === 1 ? onDismiss : () => setStep((s) => (s === 3 ? 2 : 1))}
-            className="text-xs sm:text-sm font-semibold text-[#7A6A5E] dark:text-[#B8A89A] hover:text-[#3B2E26] cursor-pointer"
+            className="min-h-[44px] px-2 text-xs sm:text-sm font-semibold text-[#5C4B40] dark:text-[#D4C5B9] hover:text-[#2B211B] dark:hover:text-white hover:underline cursor-pointer"
           >
-            {step === 1 ? 'Langkau dahulu' : 'Kembali'}
+            {step === 1
+              ? isEn
+                ? 'Skip for now'
+                : 'Langkau dahulu'
+              : isEn
+                ? 'Back'
+                : 'Kembali'}
           </button>
 
           {step < 3 ? (
             <button
               type="button"
-              onClick={() => setStep((s) => (s === 1 ? 2 : 3))}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold rounded-2xl bg-[#EE855E] hover:bg-[#DF724A] text-white cursor-pointer"
+              onClick={() => {
+                if (step === 1 && !sanitizeNickname(userName)) {
+                  setUserName(isEn ? 'Friend' : 'Rakan');
+                }
+                setStep((s) => (s === 1 ? 2 : 3));
+              }}
+              className="inline-flex items-center gap-1.5 min-h-[48px] px-5 py-2.5 text-sm font-semibold rounded-2xl bg-[#EE855E] hover:bg-[#DF724A] text-white cursor-pointer"
             >
-              <span>Seterusnya</span>
+              <span>{isEn ? 'Next' : 'Seterusnya'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
             <button
               type="button"
               onClick={handleFinish}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold rounded-2xl bg-[#6FA69A] hover:bg-[#5B9185] text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[48px] px-5 py-2.5 text-sm font-semibold rounded-2xl bg-[#6FA69A] hover:bg-[#5B9185] text-white cursor-pointer"
             >
               <Check className="w-4 h-4" />
-              <span>Siap &amp; Buka MorningGlow</span>
+              <span>{isEn ? 'Finish & Open Morning Glow' : 'Siap & Buka Morning Glow'}</span>
               <Sparkles className="w-3.5 h-3.5" />
             </button>
           )}

@@ -62,7 +62,7 @@ export default function createNextConfig(phase: string): NextConfig {
             },
             {
               key: 'Permissions-Policy',
-              value: 'camera=(self), microphone=(self), geolocation=(self)',
+              value: 'camera=(), microphone=(self), geolocation=(self)',
             },
             {
               key: 'X-XSS-Protection',
@@ -82,6 +82,24 @@ export default function createNextConfig(phase: string): NextConfig {
                 "base-uri 'self'",
                 "frame-ancestors 'self'",
               ].join('; '),
+            },
+          ],
+        },
+        {
+          source: '/_next/static/:path*',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'public, max-age=31536000, immutable',
+            },
+          ],
+        },
+        {
+          source: '/:file(pwa-.*\\.png|apple-touch-icon\\.png|logo-fz\\.png)',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'public, max-age=31536000, immutable',
             },
           ],
         },

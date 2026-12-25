@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { DeleteLocalDataButton } from '@/components/DeleteLocalDataButton';
 
 export const metadata: Metadata = {
   title: 'Padam Akaun & Data / Delete Account — Morning Glow AI (Bersama FZ)',
@@ -45,6 +46,7 @@ export default function DeleteAccountPage() {
               <strong>Tempoh Pemprosesan</strong>: Semua rekod profil, jadual Firestore, dan pengesahan Firebase Authentication akan dipadam secara kekal dalam tempoh <strong>7 hari bekerja</strong> (rekod resit transaksi FPX yang diwajibkan undang-undang mungkin disimpan secara terhad untuk tujuan perakaunan).
             </li>
           </ol>
+          <DeleteLocalDataButton />
         </section>
 
         <div className="pt-4 border-t border-[#EFE3D1] dark:border-[#3A3027] flex flex-wrap gap-4 text-xs">

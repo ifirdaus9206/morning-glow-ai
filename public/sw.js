@@ -1,4 +1,4 @@
-const CACHE_NAME = 'morning-glow-offline-v1';
+const CACHE_NAME = 'morning-glow-offline-v2';
 const OFFLINE_URL = '/offline';
 
 self.addEventListener('install', (event) => {
@@ -30,7 +30,25 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  // Fallback ke halaman /offline apabila pengguna tiada sambungan internet semasa navigasi
+  // CacheFirst untuk aset statik bercincang (hashed) Next.js
+  if (url.pathname.startsWith('/_next/static/')) {
+    event.respondWith(
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request).then((res) => {
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put(request, copy)).catch(() => undefined);
+            }
+            return res;
+          })
+      )
+    );
+    return;
+  }
+
+  // NetworkFirst + fallback /offline untuk navigasi halaman
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request).catch(async () => {
