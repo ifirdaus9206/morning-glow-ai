@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
           <div>
             <h1 className="text-2xl font-bold">Dasar Privasi · Privacy Policy</h1>
             <p className="text-xs text-[#7A6A5E] dark:text-[#B8A89A] mt-1">
-              Morning Glow AI (Cahaya Pagi) · Bersama FZ (morningglowai.fzhab.online) · 12 Active Testers &amp; Data Safety Verified · Kemas kini: Disember 2026
+              Morning Glow AI · Bersama FZ · 12 Testers 14 Days Completed &amp; Data Safety (Firebase, Google Ads, ToyyibPay) Verified · Kemas kini: Disember 2026
             </p>
           </div>
           <Link
