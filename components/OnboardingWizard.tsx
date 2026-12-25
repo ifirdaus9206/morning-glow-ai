@@ -83,7 +83,7 @@ export default function OnboardingWizard({
                 {isEn ? `Step ${step} of 3` : `Langkah ${step} daripada 3`}
               </p>
               <h2 className="font-display text-xl font-bold text-[#3B2E26] dark:text-[#F5EDE4]">
-                {isEn ? 'Morning Glow Quick Start' : 'Mula Pantas Morning Glow'}
+                {isEn ? `${BRAND_NAME} Quick Start` : `Mula Pantas ${BRAND_NAME}`}
               </h2>
             </div>
           </div>
