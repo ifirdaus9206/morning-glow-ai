@@ -77,7 +77,7 @@ export default function createNextConfig(phase: string): NextConfig {
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
                 "font-src 'self' data: https://fonts.gstatic.com",
                 "img-src 'self' data: blob: https:",
-                "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://toyyibpay.com https://dev.toyyibpay.com https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google",
+                "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.supabase.co https://api.open-meteo.com https://nominatim.openstreetmap.org https://toyyibpay.com https://dev.toyyibpay.com https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google",
                 "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://toyyibpay.com https://dev.toyyibpay.com",
                 "object-src 'none'",
                 "base-uri 'self'",
