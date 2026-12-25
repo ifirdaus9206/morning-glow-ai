@@ -29,6 +29,29 @@ function ErrorMessage({ message }: { message: string }) {
 }
 
 export default function DeleteAccountPage() {
+  const loading = false;
+  const error = null;
+
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-[#FDF7EE] dark:bg-[#171311] text-[#3B2E26] dark:text-[#F6EEE4] px-4 py-10">
+        <div className="max-w-3xl mx-auto space-y-6 bg-white dark:bg-[#211B16] border border-[#EBDCCB] dark:border-[#3A3027] rounded-3xl p-6 sm:p-10 shadow-sm">
+          <SkeletonLoader count={3} />
+        </div>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="min-h-screen bg-[#FDF7EE] dark:bg-[#171311] text-[#3B2E26] dark:text-[#F6EEE4] px-4 py-10">
+        <div className="max-w-3xl mx-auto space-y-6 bg-white dark:bg-[#211B16] border border-[#EBDCCB] dark:border-[#3A3027] rounded-3xl p-6 sm:p-10 shadow-sm">
+          <ErrorMessage message="Gagal memuatkan data. Sila cuba lagi." />
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="min-h-screen bg-[#FDF7EE] dark:bg-[#171311] text-[#3B2E26] dark:text-[#F6EEE4] px-4 py-10">
       <div className="max-w-3xl mx-auto space-y-6 bg-white dark:bg-[#211B16] border border-[#EBDCCB] dark:border-[#3A3027] rounded-3xl p-6 sm:p-10 shadow-sm">
