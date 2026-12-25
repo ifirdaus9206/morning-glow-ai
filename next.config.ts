@@ -52,6 +52,9 @@ export default function createNextConfig(phase: string): NextConfig {
     compiler: {
       removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false,
     },
+    // Optimize production builds
+    generateEtags: true,
+    compress: true,
     async headers() {
       return [
         {
